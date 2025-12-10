@@ -1,3 +1,26 @@
 modules = ["java-graalvm22.3"]
 [agent]
 expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Compile Java"
+
+[[workflows.workflow]]
+name = "Compile Java"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd src && javac Task.java TaskPulseApp.java && echo \"Compilation successful! Both Task.java and TaskPulseApp.java compiled without errors.\" && echo \"\" && echo \"To run this application, download the src folder and run locally:\" && echo \"  cd src && java TaskPulseApp\""
+
+[workflows.workflow.metadata]
+outputType = "console"
