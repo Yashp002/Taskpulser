@@ -1,0 +1,115 @@
+Create a Java Swing GUI To-Do List application called "TaskPulse" for a first-semester Java project demonstrating OOP concepts. CODE MUST BE BEGINNER-FRIENDLY WITH CLEAR COMMENTS.
+
+=== CORE FUNCTIONALITY ===
+1. ADD TASK: Button opens a dialog with input fields for:
+   - Task title (text field)
+   - Task description (text area, multi-line)
+   - Priority dropdown (High/Medium/Low)
+   - Due date (text field in DD/MM/YYYY format)
+   - "Save" button adds task to list, "Cancel" closes dialog
+
+2. VIEW TASKS: Main window displays all tasks in a scrollable vertical list
+   - Each task shows as a card/panel with all details visible
+   - Tasks arranged newest on top
+
+3. MARK COMPLETE: Each task has a checkbox
+   - Checked = completed (strike-through text or color change)
+   - Unchecked = pending
+
+4. EDIT TASK: "Edit" button on each task opens same dialog as Add with pre-filled data
+
+5. DELETE TASK: "Delete" button shows confirmation popup ("Are you sure?") before removing
+
+6. TASK COUNTER: Top of window shows "Total: X tasks | Completed: Y tasks"
+
+=== UI DESIGN (Simple & Modern) ===
+WINDOW:
+- Size: 800x600 pixels
+- Title: "TaskPulse - To-Do List Manager"
+- Not resizable (setResizable(false))
+
+TOP PANEL:
+- Application title "TaskPulse" in large bold font (24px)
+- Blue "Add New Task" button (right side)
+- Task counter below title
+
+CENTER AREA:
+- Scrollable panel (JScrollPane) containing all task cards
+- If no tasks: show message "No tasks yet. Click 'Add New Task' to begin!"
+
+TASK CARD DESIGN:
+- White background with light gray border (2px)
+- Rounded corners effect (use padding/margins)
+- Layout: [Checkbox] [Task Details] [Edit Button] [Delete Button]
+- Task title in bold (16px)
+- Description in regular font (12px)
+- Priority shown as colored label: High=Red, Medium=Orange, Low=Green
+- Due date shown with calendar icon symbol or "Due: DD/MM/YYYY"
+- 10px padding inside each card, 5px margin between cards
+
+BUTTONS:
+- Add Task button: Blue background (#4A90E2), white text
+- Edit button: Orange background (#F39C12), white text  
+- Delete button: Red background (#E74C3C), white text
+- Complete checkbox: Green when checked (#2ECC71)
+- All buttons: rounded corners (15px), hover effect (darker shade)
+- Button size: 100x35px for main buttons, 70x30px for task buttons
+
+=== CODE REQUIREMENTS (VERY IMPORTANT) ===
+1. SIMPLE CODE STRUCTURE:
+   - Use only 2-3 classes maximum
+   - Main class: TaskPulseApp with JFrame and main() method
+   - Task class: Simple POJO with properties and getters/setters
+   - Avoid complex design patterns, keep everything straightforward
+
+2. CLEAR VARIABLE NAMES:
+   - Use descriptive names: taskTitleField, addTaskButton, taskListPanel
+   - No abbreviations or single letters except loop counters
+
+3. EXTENSIVE COMMENTS:
+   - Comment every method explaining what it does
+   - Comment each class explaining its purpose
+   - Add inline comments for any non-obvious code
+   - Include a comment header at top explaining the project
+
+4. BEGINNER-FRIENDLY CONCEPTS:
+   - Use ArrayList<Task> to store tasks (simple data structure)
+   - Use ActionListener for button clicks (clear event handling)
+   - Use simple if-else instead of complex logic
+   - Layout: Use BorderLayout and BoxLayout (easiest to understand)
+   - Avoid lambda expressions, use regular anonymous classes or separate methods
+
+5. OOP DEMONSTRATION:
+   - Task class shows: encapsulation (private fields, public getters/setters)
+   - Methods show: method definition, parameters, return types
+   - Constructor usage in Task class
+   - Object creation when adding tasks
+
+6. NO EXTERNAL DEPENDENCIES:
+   - Only use: javax.swing.*, java.awt.*, java.util.ArrayList, java.time.LocalDate
+   - Pure Java, no Maven/Gradle, no external JARs
+   - Should compile and run with just javac and java commands
+
+7. CODE ORGANIZATION:
+   - All GUI setup in one clear initializeUI() method
+   - Each feature (add, edit, delete) in separate methods
+   - Clear method names: addTask(), deleteTask(), editTask(), refreshTaskList()
+
+8. INCLUDE EXAMPLE DATA:
+   - Add 2-3 sample tasks when app starts so it's not empty
+   - Makes it easy to demonstrate immediately
+
+=== TECHNICAL SPECS ===
+- Java version: Compatible with Java 8+ (basic features only)
+- Main method: Should create JFrame and show window
+- Data persistence: In-memory only (ArrayList), no files/database needed
+- Window close: Use EXIT_ON_CLOSE
+- ID generation: Simple counter (1, 2, 3...) for task IDs
+
+=== OUTPUT REQUIREMENTS ===
+- Create proper package structure if needed
+- Main class with main() method that runs the app
+- Include comments explaining how to run: "Run TaskPulseApp.main() method"
+- Code should be print-friendly and easy to read in IntelliJ IDEA
+
+REMEMBER: This is for first-semester students to understand and explain. Keep code SIMPLE, READABLE, and WELL-COMMENTED. Avoid advanced Java features. Focus on clarity over cleverness.
