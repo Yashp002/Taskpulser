@@ -1,139 +1,126 @@
 # TaskPulse - To-Do List Manager
 
-A Java Swing GUI application demonstrating OOP concepts for first-semester Java students.
+Hey! This is my Java Swing To-Do List app I built for my college project. It's got a GUI and everything actually works - you can add tasks, edit them, mark them complete, and it saves everything to a database so nothing gets lost when you close the app.
 
-![Java](https://img.shields.io/badge/Java-8%2B-orange)
-![Swing](https://img.shields.io/badge/GUI-Swing-blue)
-![License](https://img.shields.io/badge/License-Educational-green)
+## What this thing does
 
-## Description
+Basically it's a task manager with a nice UI:
+- Add tasks with title, description, priority (High/Medium/Low), and due date
+- All your tasks show up as cards in a scrollable list
+- Click the checkbox to mark tasks complete (they get a strikethrough and turn gray)
+- Edit or delete tasks anytime
+- Priority colors: Red = High, Orange = Medium, Green = Low
+- Shows a counter of total tasks vs completed ones at the top
+- **Everything saves to an SQLite database** - so when you reopen the app, your tasks are still there!
 
-TaskPulse is a beginner-friendly To-Do List application built with Java Swing. It demonstrates key Object-Oriented Programming concepts including:
+## What you need to run this
 
-- **Encapsulation** - Private fields with getters/setters
-- **Object Creation** - Using constructors and the `new` keyword
-- **Collections** - ArrayList for data storage
-- **Event Handling** - ActionListener for user interactions
+- Java JDK 8 or higher (I used JDK 25)
+- An IDE - IntelliJ IDEA is what I used, but Eclipse or VS Code should work too
+- **SQLite JDBC Driver** - this is important, see setup below
 
-## Features
+## How to actually run this thing
 
-- Add tasks with title, description, priority, and due date
-- View all tasks in a scrollable, card-based list
-- Mark tasks as complete (with strikethrough visual)
-- Edit existing tasks
-- Delete tasks with confirmation
-- Color-coded priority levels (High=Red, Medium=Orange, Low=Green)
-- Task counter showing total and completed counts
+### Step 1: Get the SQLite Driver (IMPORTANT)
 
-## Screenshots
+Before anything works, you need to download these JAR files and add them to your project:
 
-When you run the application, you'll see:
-- An 800x600 pixel window titled "TaskPulse - To-Do List Manager"
-- A header with the app title and "Add New Task" button
-- Task cards displaying all task information
-- Edit and Delete buttons on each task
+1. **sqlite-jdbc-3.46.0.0.jar** - Download from: https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.46.0.0/sqlite-jdbc-3.46.0.0.jar
+2. **slf4j-api-2.0.16.jar** - Download from: https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar
+3. **slf4j-simple-2.0.16.jar** - Download from: https://repo1.maven.org/maven2/org/slf4j/slf4j-simple/2.0.16/slf4j-simple-2.0.16.jar
 
-## Requirements
+**Adding to IntelliJ:**
+- Open Project Structure (Ctrl+Alt+Shift+S or File > Project Structure)
+- Go to Modules > Dependencies
+- Click the + button and select "JARs or Directories..."
+- Select all 3 JAR files you downloaded
+- Click OK, Apply, OK
 
-- **Java JDK 8 or higher** - Download from [Oracle](https://www.oracle.com/java/technologies/downloads/) or use OpenJDK
-- **IDE (Recommended)**: IntelliJ IDEA, Eclipse, or VS Code with Java extension
+### Step 2: Run the App
 
-## How to Run
+**Using IntelliJ (easiest way):**
+1. Open the project folder in IntelliJ
+2. Wait for it to load everything
+3. Go to `src/TaskPulseApp.java`
+4. Right-click and select "Run 'TaskPulseApp.main()'"
+5. The app should open!
 
-### Option 1: Using IntelliJ IDEA (Recommended)
-
-1. Download this project
-2. Open IntelliJ IDEA
-3. Select **File > Open** and navigate to the project folder
-4. Wait for the project to load
-5. Navigate to `src/TaskPulseApp.java`
-6. Right-click on the file
-7. Select **Run 'TaskPulseApp.main()'**
-
-### Option 2: Using Command Line
-
+**Using Command Line:**
 ```bash
-# Navigate to the src folder
 cd src
-
-# Compile both Java files
-javac Task.java TaskPulseApp.java
-
-# Run the application
-java TaskPulseApp
+javac -cp ".;sqlite-jdbc-3.46.0.0.jar;slf4j-api-2.0.16.jar;slf4j-simple-2.0.16.jar" *.java
+java -cp ".;sqlite-jdbc-3.46.0.0.jar;slf4j-api-2.0.16.jar;slf4j-simple-2.0.16.jar" TaskPulseApp
 ```
+(Note: On Linux/Mac use `:` instead of `;` in the classpath)
 
-### Option 3: Using Eclipse
-
-1. Open Eclipse
-2. Create a new Java Project
-3. Copy the `src` folder contents into your project's src folder
-4. Right-click `TaskPulseApp.java` > Run As > Java Application
-
-## Project Structure
+## Project Files
 
 ```
 TaskPulse/
 ├── src/
-│   ├── Task.java           # Task data class (POJO)
-│   └── TaskPulseApp.java   # Main application class
-├── README.md               # This file
-└── replit.md               # Project documentation
+│   ├── Task.java              # Simple class that holds task data
+│   ├── TaskDAO.java           # Database stuff - connects to SQLite
+│   └── TaskPulseApp.java      # Main app with all the GUI code
+├── taskpulse.db               # This gets created when you first run it
+└── README.md                  # You're reading this right now
 ```
 
-## Class Overview
+## How the code works (if you're curious)
 
 ### Task.java
-A simple POJO (Plain Old Java Object) that stores task data:
-- `id` - Unique identifier
-- `title` - Task name
-- `description` - Detailed description
-- `priority` - High/Medium/Low
-- `dueDate` - Due date in DD/MM/YYYY format
-- `isCompleted` - Completion status
+Just a simple data class (POJO) with private fields, getters, setters, and a constructor. Nothing fancy.
+
+### TaskDAO.java
+This handles all the database operations:
+- `createTable()` - makes the tasks table if it doesn't exist
+- `saveTask()` - inserts a new task into the database
+- `updateTask()` - updates an existing task when you edit it
+- `deleteTaskById()` - removes a task
+- `loadAllTasks()` - grabs all tasks when the app starts
+- `getMaxId()` - gets the highest ID so new tasks get unique IDs
+
+Uses JDBC with PreparedStatement to prevent SQL injection (yeah I learned about that).
 
 ### TaskPulseApp.java
-Main application class containing:
-- GUI setup and layout
-- Add, Edit, Delete functionality
-- Task display and refresh logic
-- Event handling for all user interactions
+The main GUI class. It's got like 600+ lines but it's organized:
+- Constructor sets everything up and loads tasks from DB
+- `initializeUI()` builds the window and all the panels
+- `createTaskCard()` makes those nice looking task cards you see
+- `showAddTaskDialog()` and `showEditTaskDialog()` handle the popup windows
+- Event listeners for all the buttons and checkboxes
 
-## Code Highlights
+## OOP Concepts Used
 
-### Beginner-Friendly Features
-- **No lambda expressions** - Uses traditional anonymous classes
-- **Clear variable names** - Easy to understand
-- **Extensive comments** - Every method and class explained
-- **Simple layouts** - BorderLayout and BoxLayout only
+- **Encapsulation** - All fields private, public getters/setters
+- **Constructors** - Used to create Task objects
+- **Collections** - ArrayList to hold tasks in memory
+- **Event Handling** - ActionListeners for buttons
+- **JDBC** - Database connection and SQL operations
+- **Try-with-resources** - For proper database connection closing
 
-### OOP Demonstration
-```java
-// Encapsulation example from Task.java
-private String title;  // Private field
+## Problems I ran into
 
-public String getTitle() {  // Public getter
-    return title;
-}
+1. **"No suitable driver found" error** - Forgot to add the SQLite JAR to classpath
+2. **SLF4J errors** - The newer SQLite driver needs logging libraries
+3. **Database not persisting** - Was using relative path, fixed to use proper path
+4. **Tasks not loading on restart** - Wasn't calling loadAllTasks() properly in constructor
 
-public void setTitle(String title) {  // Public setter
-    this.title = title;
-}
-```
+All fixed now though!
 
-## Customization Ideas
+## Future stuff I might add
 
-If you want to extend this project:
-1. Add file persistence to save/load tasks
-2. Implement task sorting by priority or due date
-3. Add search/filter functionality
-4. Include task categories or tags
-5. Add data validation for date format
+- Search/filter tasks
+- Categories or tags for tasks
+- Export to CSV or something
+- Maybe a dark mode?
+- Better date validation (right now it just accepts any text)
 
-## License
+## About this project
 
-This project is for educational purposes. Feel free to use and modify for learning.
+Built this for my first semester Java course. It's supposed to demonstrate OOP concepts while being actually useful. The database part was extra - just wanted to make it persist data properly.
+
+Feel free to use this for learning or whatever. Just don't submit it as your own homework if you're in the same course lol.
 
 ---
 
-**Note**: This is a desktop GUI application. It must be run locally with Java installed - it cannot run in browser-based environments.
+**Note:** This is a desktop app. You need Java installed locally - won't run in a browser or online IDE.
